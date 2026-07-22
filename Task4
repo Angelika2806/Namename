@@ -1,0 +1,356 @@
+https://buildin.ai/share/5da7a3c2-0e80-4cc2-9c60-61c741cdb3ab
+
+# Практическая работа «Оформление заказа в кафе»
+
+## Условие
+
+Дана программа с графическим интерфейсом на tkinter.
+
+Приложение позволяет:
+
+- выбрать блюдо;
+
+- указать количество;
+
+- добавить позицию в заказ;
+
+- подключить доставку;
+
+- рассчитать итоговую стоимость;
+
+- очистить заказ.
+
+Если стоимость блюд превышает 1500 рублей, применяется скидка 10%.
+
+Стоимость доставки составляет 250 рублей.
+
+Необходимо:
+
+1. запустить программу;
+
+2. проверить работу всех кнопок;
+
+3. добавить несколько позиций;
+
+4. проверить расчёт скидки и доставки;
+
+5. изучить код;
+
+6. ответить на вопросы после программы.
+
+---
+
+## Код программы
+
+```Python
+import tkinter as tk
+from tkinter import ttk
+
+
+MENU = {
+    "Бургер": 350,
+    "Пицца": 550,
+    "Салат": 280,
+    "Картофель": 180,
+    "Лимонад": 150,
+}
+
+order_items = []
+
+
+def add_item():
+    dish_name = dish_var.get()
+    quantity_text = quantity_spinbox.get().strip()
+
+    try:
+        quantity = int(quantity_text)
+
+        if quantity <= 0:
+            status_label.config(
+                text="Количество должно быть больше нуля"
+            )
+            return
+
+        price = MENU[dish_name]
+        item_total = price * quantity
+
+        order_item = {
+            "name": dish_name,
+            "quantity": quantity,
+            "price": price,
+            "total": item_total,
+        }
+
+        order_items.append(order_item)
+
+        order_listbox.insert(
+            tk.END,
+            f"{dish_name} — {quantity} шт. — {item_total} руб."
+        )
+
+        status_label.config(
+            text="Позиция добавлена в заказ"
+        )
+
+        result_label.config(
+            text="Нажмите «Рассчитать стоимость»"
+        )
+
+    except ValueError:
+        status_label.config(
+            text="Количество должно быть целым числом"
+        )
+
+
+def calculate_order():
+    if not order_items:
+        result_label.config(
+            text="Сначала добавьте хотя бы одну позицию"
+        )
+        return
+
+    order_total = sum(
+        item["total"] for item in order_items
+    )
+
+    discount = 0
+
+    if order_total > 1500:
+        discount = order_total * 0.10
+
+    delivery_price = 0
+
+    if delivery_var.get():
+        delivery_price = 250
+
+    final_total = (
+        order_total
+        - discount
+        + delivery_price
+    )
+
+    result_label.config(
+        text=(
+            f"Стоимость заказа: {order_total:.2f} руб.\n"
+            f"Скидка: {discount:.2f} руб.\n"
+            f"Доставка: {delivery_price:.2f} руб.\n\n"
+            f"К оплате: {final_total:.2f} руб."
+        )
+    )
+
+    status_label.config(
+        text="Стоимость успешно рассчитана"
+    )
+
+
+def clear_order():
+    order_items.clear()
+    order_listbox.delete(0, tk.END)
+
+    delivery_var.set(False)
+    result_label.config(text="Заказ пока пуст")
+    status_label.config(text="Заказ очищен")
+
+
+window = tk.Tk()
+window.title("Заказ в кафе")
+window.geometry("520x700")
+window.resizable(False, False)
+
+
+title_label = tk.Label(
+    window,
+    text="Оформление заказа",
+    font=("Arial", 16, "bold")
+)
+title_label.pack(pady=15)
+
+
+dish_label = tk.Label(
+    window,
+    text="Выберите блюдо"
+)
+dish_label.pack()
+
+
+dish_var = tk.StringVar(value="Бургер")
+
+dish_combobox = ttk.Combobox(
+    window,
+    textvariable=dish_var,
+    values=list(MENU.keys()),
+    state="readonly",
+    width=28
+)
+dish_combobox.pack(pady=5)
+
+
+quantity_label = tk.Label(
+    window,
+    text="Количество"
+)
+quantity_label.pack(pady=(10, 0))
+
+
+quantity_spinbox = tk.Spinbox(
+    window,
+    from_=1,
+    to=20,
+    width=10
+)
+quantity_spinbox.pack(pady=5)
+
+
+add_button = tk.Button(
+    window,
+    text="Добавить в заказ",
+    command=add_item,
+    width=22
+)
+add_button.pack(pady=10)
+
+
+order_label = tk.Label(
+    window,
+    text="Состав заказа"
+)
+order_label.pack()
+
+
+order_listbox = tk.Listbox(
+    window,
+    width=55,
+    height=8
+)
+order_listbox.pack(pady=5)
+
+
+delivery_var = tk.BooleanVar(value=False)
+
+delivery_checkbox = tk.Checkbutton(
+    window,
+    text="Добавить доставку — 250 руб.",
+    variable=delivery_var
+)
+delivery_checkbox.pack(pady=10)
+calculate_button = tk.Button(
+    window,
+    text="Рассчитать стоимость",
+    command=calculate_order,
+    width=22
+)
+calculate_button.pack(pady=5)
+
+
+clear_button = tk.Button(
+    window,
+    text="Очистить заказ",
+    command=clear_order,
+    width=22
+)
+clear_button.pack(pady=5)
+
+
+status_label = tk.Label(
+    window,
+    text="Добавьте позиции в заказ"
+)
+status_label.pack(pady=8)
+
+
+result_frame = tk.LabelFrame(
+    window,
+    text="Результат",
+    padx=15,
+    pady=10
+)
+result_frame.pack(
+    fill="x",
+    padx=35,
+    pady=5
+)
+
+
+result_label = tk.Label(
+    result_frame,
+    text="Заказ пока пуст",
+    font=("Arial", 11),
+    justify="left",
+    anchor="w"
+)
+result_label.pack(fill="x")
+
+
+window.mainloop()
+copy
+
+
+
+
+
+---
+
+# Вопросы по коду
+
+7. Какая структура данных используется для хранения меню? Что в ней является ключом, а что — значением?
+Словарь, ключ - название позиции из меню, значение - цена
+
+8. Какая функция вызывается после нажатия кнопки «Добавить в заказ»? Какие действия она выполняет?
+def add_item()
+Добавляет позицию меню в заказ. Здесь отрабатывается ошибка, позиция не должна быть в количестве меньше нуля
+Затем создан калькулятор, который умножает количество на цену позиции меню
+Создаётся новый словарь
+Дабовленные позиции меню отражаются в лист боксе заказа
+Прописываются текстовые подсказки "Позиция добавлена в заказ", "Нажмите «Рассчитать стоимость»"
+Отрабатывается ошибка, что число должно быть целым(количество)
+
+9. Где хранятся добавленные позиции? Как будет выглядеть элемент списка после добавления двух пицц?
+В листбоксе заказа в виде словаря
+"{dish_name} — {quantity} шт. — {item_total} руб."
+
+
+10. Чем отличаются `order_items` и `order_listbox`? Почему при очистке заказа необходимо очищать оба объекта?
+order_items это просто словарь с ключами и значениями, а лист бокс - это бокс, в котором будут хранится добавленные позиции
+в виде "{dish_name} — {quantity} шт. — {item_total} руб."
+
+11. Для чего в функции `add_item()` используется конструкция `try-except`? Что произойдёт, если вместо количества ввести слово?
+Для отработки ошибки. Мы же будем потом считать конечную стоимость на калькуляторе, нам нужны цифры, а не строковые значения
+Программа преобразует текст в цифру
+
+12. Как программа рассчитывает общую стоимость заказа, скидку, доставку и итоговую сумму?
+С помощью функции calculate_order(): сначала мы считаем общую сумму, затем если сумма переваливает 1550, то добавляем скидку, если добавлена доставка, то приплюсовываем 250 рублей
+
+13. Как работает выражение:
+
+```Python
+order_total = sum(
+    item["total"] for item in order_items
+)
+
+функция sum создаёт цикл, где проходится по ключам и значениям словаряв виде списка
+
+
+Какие значения оно перебирает и какой результат возвращает?
+Перебирает значения total, где total это у нас price * quantity в словаре order_item
+Возвращает result_label.config(
+        text=(
+            f"Стоимость заказа: {order_total:.2f} руб.\n"
+            f"Скидка: {discount:.2f} руб.\n"
+            f"Доставка: {delivery_price:.2f} руб.\n\n"
+            f"К оплате: {final_total:.2f} руб."
+        )
+    )
+
+14. Что произойдёт, если нажать «Рассчитать стоимость», не добавив ни одной позиции? Расскажите, благодаря какой проверке и какой команде программа не продолжает вычисления.
+if not order_items:
+        result_label.config(
+            text="Сначала добавьте хотя бы одну позицию"
+        )
+        return
+Программа напишет пользователю "Сначала добавьте хотя бы одну позицию" и цикл запустится, отработает заново
+Команда return воввращаеот к началу цикла
+
+15. Для чего используется delivery_var.get() при расчёте и delivery_var.set(False) при очистке заказа?
+
+16. Какую роль выполняет команда window.mainloop()? Что произойдёт, если удалить её из программы?
+Команда просмотра программы, Программа не запустится без неё

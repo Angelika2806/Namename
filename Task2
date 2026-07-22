@@ -1,0 +1,202 @@
+https://buildin.ai/share/854ea388-8e42-4f1d-a60b-b18f215c6cde
+
+
+
+# Практическая работа «Инвентаризация склада»
+
+## Условие
+
+На складе хранится несколько товаров. Каждый товар представлен словарём с названием, количеством и ценой.
+
+Python
+
+
+
+products = [
+    {"name": "Клавиатура", "quantity": 8, "price": 2500},
+    {"name": "Мышь", "quantity": 3, "price": 1200},
+    {"name": "Монитор", "quantity": 4, "price": 18000},
+    {"name": "Наушники", "quantity": 12, "price": 3500},
+]
+
+
+
+Необходимо написать небольшую программу для проведения инвентаризации склада.
+
+---
+
+## Задание 1. Вывести товары
+
+Напишите функцию print_products(), которая выводит все товары в формате:
+
+Makefile
+
+
+
+Клавиатура — 8 шт. — 2500 руб.
+
+
+
+> Подсказка: переберите список циклом for. Данные товара получайте по ключам словаря.
+
+---
+
+list(products.values())
+def print_products():
+    for  in range:
+        print(f "{name} — {quantity}. — {price}.")
+
+print_products()
+
+## Задание 2. Найти заканчивающиеся товары
+
+Напишите функцию find_low_stock_products(), которая возвращает список названий товаров, количество которых меньше 5.
+
+list(products.items())
+new_list[]
+
+def find_low_stock_products():
+    for in range:
+        if quantity < 5:
+            newlist.add(name)
+        else:
+            
+        print(new_list)
+
+find_low_stock_products()
+
+
+Для решения используйте списковое включение.
+
+> Подсказка: в новый список нужно добавить product["name"], если product["quantity"] < 5.
+
+---
+
+## Задание 3. Рассчитать стоимость склада
+
+Напишите функцию calculate_total_cost(), которая возвращает общую стоимость товаров.
+
+Стоимость одного товара рассчитывается так:
+
+Makefile
+
+
+
+количество × цена
+
+
+
+> Подсказка: создайте переменную total_cost и увеличивайте её внутри цикла.
+
+---
+total_cost = 0
+
+def calculate_total_cost():
+    for in range:
+        total_cost += 1
+    print(total_cost)
+
+calculate_total_cost()
+
+
+## Задание 4. Добавить поступивший товар
+
+Пользователь вводит название товара и количество поступивших единиц.
+
+Найдите товар на складе и увеличьте его количество.
+
+Если товар найден, функция должна вернуть True. Если не найден — False.
+
+> Подсказка: сравнивайте названия через .lower(), чтобы регистр букв не влиял на поиск.
+
+---
+def  product_quantity():
+    if add_product_quantity(products, product_name, quantity):
+        print("Количество товара обновлено.")
+    else:
+        print("Такого товара нет на складе.")
+
+## Ожидаемый результат
+
+Makefile
+
+
+
+Товары на складе:
+Клавиатура — 8 шт. — 2500 руб.
+Мышь — 3 шт. — 1200 руб.
+Монитор — 4 шт. — 18000 руб.
+Наушники — 12 шт. — 3500 руб.
+
+Заканчивающиеся товары:
+Мышь
+Монитор
+
+Общая стоимость склада: 137600 руб.
+
+Какой товар поступил: Мышь
+Количество: 5
+
+Количество товара обновлено.
+
+
+
+---
+
+## Шаблон
+
+Python
+
+
+
+products = [
+    {"name": "Клавиатура", "quantity": 8, "price": 2500},
+    {"name": "Мышь", "quantity": 3, "price": 1200},
+    {"name": "Монитор", "quantity": 4, "price": 18000},
+    {"name": "Наушники", "quantity": 12, "price": 3500},
+]
+
+
+def print_products(products_list):
+    pass
+
+
+def find_low_stock_products(products_list):
+    pass
+
+
+def calculate_total_cost(products_list):
+    pass
+
+
+def add_product_quantity(products_list, product_name, quantity):
+    pass
+
+
+def main():
+    print_products(products)
+
+    low_stock = find_low_stock_products(products)
+    print("\nЗаканчивающиеся товары:")
+
+    for product_name in low_stock:
+        print(product_name)
+
+    total_cost = calculate_total_cost(products)
+    print(f"\nОбщая стоимость склада: {total_cost} руб.")
+
+    product_name = input("\nКакой товар поступил: ")
+    quantity = int(input("Количество: "))
+
+    if add_product_quantity(products, product_name, quantity):
+        print("Количество товара обновлено.")
+    else:
+        print("Такого товара нет на складе.")
+
+
+if __name__ == "__main__":
+    main()
+
+
+
+---
